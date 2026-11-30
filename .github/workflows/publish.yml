@@ -2,9 +2,11 @@ name: Publish lunch menu
 
 on:
   schedule:
-    # Weekdays at 09:30 Swedish time. The timezone makes the schedule
+    # Weekdays at 09:43 Swedish time. The timezone makes the schedule
     # follow daylight saving instead of drifting an hour against UTC.
-    - cron: "30 9 * * 1-5"
+    # An odd minute avoids the busy :00 and :30 slots, where GitHub
+    # delays or drops scheduled runs under high load.
+    - cron: "43 9 * * 1-5"
       timezone: "Europe/Stockholm"
   # Allow a manual run from the Actions tab.
   workflow_dispatch:
